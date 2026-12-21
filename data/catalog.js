@@ -10,3 +10,13 @@ window.COURSES = {
   "7-uzb": { grade: 7, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
   "7-jahon": { grade: 7, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] }
 };
+// Darslikdan qo'shimcha slaydlar va savollarni mavjud darsga qo'shish: ins = [[o'rin, [slaydlar]], ...]
+window.AUG = (cid, id, o) => {
+  const t = (COURSES[cid] || { topics: [] }).topics.find(x => x.id === id);
+  if (!t) return;
+  (o.ins || []).slice().sort((a, b) => (b[0] === "end" ? 1e9 : b[0]) - (a[0] === "end" ? 1e9 : a[0]))
+    .forEach(([pos, arr]) => t.slides.splice(pos === "end" ? t.slides.length : pos, 0, ...arr));
+  for (const k of ["qa", "quiz", "cards", "match", "order", "recap"]) if (o[k]) t[k] = k === "order" ? o[k] : (t[k] || []).concat(o[k]);
+  if (o.orderTitle) t.orderTitle = o.orderTitle;
+  if (o.homework) t.homework = o.homework;
+};

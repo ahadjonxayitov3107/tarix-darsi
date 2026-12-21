@@ -47,7 +47,7 @@
     fKick: ["Закрепление · вопрос", "Mustahkamlash · savol"], showA: ["Показать ответ", "Javobni ko'rsatish"],
     endK: ["Итог урока", "Dars yakuni"], hw: ["Домашнее задание", "Uyga vazifa"],
     endN: ["Тема будет отмечена как пройденная. На следующем уроке повторение начнётся с неё.", "Mavzu «o'tildi» deb belgilanadi. Keyingi darsda takrorlash shu mavzudan boshlanadi."],
-    play: ["▶ Смотреть всё", "▶ Hammasini ko'rish"], illus: ["Иллюстрация", "Chizma tasvir"], q: ["Вопрос", "Savol"]
+    play: ["▶ Смотреть всё", "▶ Hammasini ko'rish"], realPh: ["📷 Настоящее фото", "📷 Haqiqiy surat"], animBtn: ["▶ Анимация", "▶ Animatsiya"], anim: ["Анимированная иллюстрация", "Jonli chizma tasvir"], relicK: ["Вещественный источник", "Ashyoviy dalil"], illus: ["Иллюстрация", "Chizma tasvir"], q: ["Вопрос", "Savol"]
   };
   const t = k => tr(U[k]);
   const gradeL = g => lang === "ru" ? `${g} класс` : `${g}-sinf`;
@@ -294,7 +294,7 @@
   }
 
   /* ---------- 2. Yangi mavzu ---------- */
-  const steps = s => s.type === "map" ? s.steps.length : s.type === "battle" ? s.phases.length : s.type === "points" || s.type === "pyramid" ? s.items.length : s.type === "timeline" ? s.events.length : s.type === "person" ? s.facts.length : 1;
+  const steps = s => s.type === "map" ? s.steps.length : s.type === "battle" ? s.phases.length : s.type === "points" || s.type === "pyramid" ? s.items.length : s.type === "timeline" ? s.events.length : s.type === "person" || s.type === "relic" ? s.facts.length : s.type === "photo" ? s.steps.length : 1;
   const ORN = `<svg class="orn" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#f0b429" stroke-width="2">${[0, 45].map(a => `<rect x="-30" y="-30" width="60" height="60" transform="rotate(${a})"/>`).join("")}<circle r="18"/><circle r="44" stroke-width="1" opacity=".5"/></g><circle r="6" fill="#f0b429"/></svg>`;
   const SL = {
     title: () => `${ORN}<p class="kick">${gradeL(L.c.grade)} · ${esc(tr(L.c.subject))} · ${topicL(L.t.num)}</p><h1>${esc(tr(L.t.title))}</h1>${L.t.sub ? `<p class="sub">${esc(tr(L.t.sub))}</p>` : ""}`,
@@ -303,6 +303,10 @@
     person: s => `<figure class="medal">${HPortrait.svg(Object.assign({ label: tr(s.name) }, s.look || {}))}<figcaption>${t("illus")}</figcaption></figure>
       <div><h2 class="pname">${esc(tr(s.name))}</h2><div class="pyrs">${esc(tr(s.years) || "")}</div><p class="prole">${esc(tr(s.role))}</p>
       <ul class="facts">${s.facts.map(f => `<li>${esc(tr(f))}</li>`).join("")}</ul></div>`,
+    relic: s => `<figure class="medal relic"><div class="rbox" id="rbox">${HRelic.svg(s.kind)}</div><figcaption>${s.photo ? `<button class="chip" id="rphoto">${t("realPh")}</button>` : t("anim")}</figcaption></figure>
+      <div><p class="kick">${t("relicK")}</p><h2 class="pname rname">${esc(tr(s.name))}</h2><p class="prole">${esc(tr(s.what))}</p>
+      <ul class="facts">${s.facts.map(f => `<li>${esc(tr(f))}</li>`).join("")}</ul></div>`,
+    photo: s => `<h2>${esc(tr(s.title))}</h2><div class="photobox"><div class="ph-in" id="phin"><img src="${esc(s.src)}" alt="${esc(tr(s.title))}"></div><div class="hot" id="hot"></div><div class="cap" id="cap"></div><small class="credit">${esc((window.CREDITS || {})[s.src] || s.credit || "")}</small></div>`,
     quote: s => `<blockquote>${esc(tr(s.text))}</blockquote><p>${esc(tr(s.by || s.who || ""))}</p>`,
     timeline: s => `<h2>${esc(tr(s.title))}</h2><div class="tl"><div class="tl-line"><div class="tl-fill" id="tlf"></div></div>${s.events.map((e, j) => {
         const pos = s.events.length > 1 ? j / (s.events.length - 1) * 100 : 50;
@@ -314,7 +318,7 @@
   function showSlide(mode) {
     stopFx();
     const s = L.slides[L.slide], el = $("#slide");
-    el.className = "slide s-" + s.type;
+    el.className = "slide s-" + s.type; delete el.dataset.rb;
     el.style.animation = "none"; el.offsetHeight; el.style.animation = "";
     el.innerHTML = SL[s.type](s);
     if (s.type === "map" || s.type === "battle") {
@@ -331,7 +335,23 @@
     const s = L.slides[L.slide], el = $("#slide"), k = L.step;
     if (s.type === "points") $$(".pt").forEach((p, j) => p.classList.toggle("on", j <= k));
     if (s.type === "pyramid") $$(".py").forEach((p, j) => p.classList.toggle("on", j <= k));
-    if (s.type === "person") $$(".facts li").forEach((p, j) => p.classList.toggle("on", j <= k));
+    if (s.type === "person" || s.type === "relic") $$(".facts li").forEach((p, j) => p.classList.toggle("on", j <= k));
+    if (s.type === "relic" && s.photo && !el.dataset.rb) {
+      el.dataset.rb = 1;
+      el.querySelector("#rphoto").onclick = e => {
+        const b = el.querySelector("#rbox"), on = b.dataset.ph !== "1";
+        b.dataset.ph = on ? "1" : "0";
+        b.innerHTML = on ? `<img src="${esc(s.photo)}" alt=""><small class="credit">${esc((window.CREDITS || {})[s.photo] || "")}</small>` : HRelic.svg(s.kind);
+        e.currentTarget.textContent = on ? t("animBtn") : t("realPh");
+      };
+    }
+    if (s.type === "photo") {
+      const st = s.steps[k] || {}, z = st.z || 1, x = st.x ?? 50, y = st.y ?? 50;
+      const inn = el.querySelector("#phin");
+      inn.style.transformOrigin = `${x}% ${y}%`; inn.style.transform = `scale(${z})`;
+      el.querySelector("#hot").innerHTML = st.x != null ? `<i style="left:${x}%;top:${y}%"></i>` : "";
+      el.querySelector("#cap").innerHTML = `<small>${k + 1} / ${s.steps.length}</small>${st.h ? `<b>${esc(tr(st.h))}</b>` : ""}<p>${esc(tr(st.t))}</p>`;
+    }
     if (s.type === "timeline") {
       $$(".ev").forEach((p, j) => p.classList.toggle("on", j <= k));
       const n = s.events.length;
@@ -478,5 +498,7 @@
   });
 
   document.documentElement.lang = lang === "ru" ? "ru" : "uz";
+  // Tekshiruv uchun: TD.open("7-uzb", 1, 3) — darsni ochib, yangi mavzuning 3-slaydiga o'tadi
+  window.TD = { open(cid, i, sl) { lesson(cid, i); if (sl != null) { goStage(L.stages.indexOf("new")); L.slide = sl; showSlide(); } }, step(k) { L.step = k; applyStep(); }, get L() { return L; } };
   home();
 }

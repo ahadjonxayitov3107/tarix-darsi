@@ -256,3 +256,23 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .s-battle>.cap{position:static;max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .s-battle>.cap p{flex:1 1 300px;margin:0}
 .s-battle>.cap small{flex-basis:100%}
+
+/* Ashyoviy dalil (relic) va surat (photo) slaydlari */
+.s-relic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,48px);align-items:center}
+.relic .rbox svg,.relic .rbox img{width:100%;max-width:520px;display:block;margin:auto;border-radius:18px}
+.relic .rbox img{max-height:62vh;object-fit:contain;background:#0a1628;border:3px solid var(--gold)}
+.relic .rbox .credit{display:block;color:#7f93b3;font-size:11px;margin-top:4px}
+.relic figcaption{margin-top:10px}
+.rname{font-size:clamp(34px,4.2vw,60px)}
+.s-relic .kick{color:var(--gold);margin:0 0 6px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+@media(max-width:760px){.s-relic{grid-template-columns:1fr}.relic .rbox svg{max-width:320px}}
+.s-photo{display:flex;flex-direction:column;gap:12px}
+.photobox{position:relative;flex:1;min-height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a1628}
+.ph-in{position:absolute;inset:0;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.ph-in img{width:100%;height:100%;object-fit:contain;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.hot i{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid var(--gold);border-radius:50%;box-shadow:0 0 0 4px rgba(240,180,41,.25);animation:hotp 1.6s ease-out infinite}
+@keyframes hotp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.photobox .cap{z-index:2}
+.photobox .credit{position:absolute;right:10px;top:8px;color:#c9d6ea;font-size:11px;background:rgba(8,20,38,.7);padding:2px 8px;border-radius:8px;max-width:60%;z-index:2}
+@media (prefers-reduced-motion:reduce){.ph-in img{animation:none}}
