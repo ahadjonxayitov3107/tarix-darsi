@@ -9,6 +9,7 @@ window.CATALOG = [
 window.COURSES = {
   "7-uzb": { grade: 7, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
   "6-qad": { grade: 6, subject: ["История Древнего мира", "Qadimgi dunyo tarixi"], classSize: 25, topics: [] },
+  "8-uzb": { grade: 8, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
   "9-uzb": { grade: 9, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
   "7-jahon": { grade: 7, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] }
 };
