@@ -1,5 +1,5 @@
 window.CATALOG = [
-  { g: 6, s: [{ id: "6-uzb", n: ["История Узбекистана", "O'zbekiston tarixi"] }] },
+  { g: 6, s: [{ id: "6-qad", n: ["История Древнего мира", "Qadimgi dunyo tarixi"] }] },
   { g: 7, s: [{ id: "7-uzb", n: ["История Узбекистана", "O'zbekiston tarixi"] }, { id: "7-jahon", n: ["Всемирная история", "Jahon tarixi"] }] },
   { g: 8, s: [{ id: "8-uzb", n: ["История Узбекистана", "O'zbekiston tarixi"] }, { id: "8-jahon", n: ["Всемирная история", "Jahon tarixi"] }] },
   { g: 9, s: [{ id: "9-uzb", n: ["История Узбекистана", "O'zbekiston tarixi"] }, { id: "9-jahon", n: ["Всемирная история", "Jahon tarixi"] }] },
@@ -8,6 +8,7 @@ window.CATALOG = [
 ];
 window.COURSES = {
   "7-uzb": { grade: 7, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
+  "6-qad": { grade: 6, subject: ["История Древнего мира", "Qadimgi dunyo tarixi"], classSize: 25, topics: [] },
   "7-jahon": { grade: 7, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] }
 };
 // Darslikdan qo'shimcha slaydlar va savollarni mavjud darsga qo'shish: ins = [[o'rin, [slaydlar]], ...]
