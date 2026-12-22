@@ -82,7 +82,16 @@ window.HMap = (() => {
     sarayevo:["Сараево","Sarayevo",18.41,43.86,"r"], bandung:["Бандунг","Bandung",107.6,-6.9,"r"], chernobil:["Чернобыль","Chernobil",30.1,51.27,"r"], dakka:["Дакка","Dakka",90.41,23.81,"r"],
     kosovo:["Косово поле","Kosovo maydoni",21.1,42.7,"r"], kaldiran:["Чалдыран","Chaldiron",44.0,39.1,"r"], kulikovo:["Куликово поле","Kulikovo maydoni",38.65,53.67,"r"],
   };
-  const COL = { gold: "#f2b632", red: "#e5533d", turq: "#3cc8cf", green: "#7bd36b", white: "#f1f4fa" };
+  const COL = { gold: "#d9480f", red: "#c1121f", turq: "#0b7285", green: "#2b8a3e", white: "#343a40" };
+  /* davlatlar ranglari (raqamlar data/hb/*.json va hb-map.js da) */
+  const PAL = ["#f4776a", "#63cf73", "#ffd84d", "#5fa8f5", "#b089ec", "#ffab55", "#35c9b4", "#f78fc0", "#bfe05a", "#cd9769", "#7cd9f2", "#e36a88", "#8b95ee", "#b9ba58", "#efc59a", "#9fe0b2"];
+  const SNAP = {};
+  const snapLoad = k => SNAP[k] || (SNAP[k] = fetch(`data/hb/${k}.json?v=1`).then(r => r.ok ? r.json() : []).catch(() => []));
+  let hbDone = false;
+  function attach() {
+    if (hbDone || !window.HBMAP || !window.COURSES) return; hbDone = true;
+    for (const id in HBMAP) { const [c, t, i] = id.split("|"), T = COURSES[c] && COURSES[c].topics.find(x => String(x.id) === t); if (T && T.slides[i] && T.slides[i].type === "map") T.slides[i].hb = HBMAP[id]; }
+  }
   const FULL = [20, 15, 100, 58];
   const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -129,19 +138,22 @@ window.HMap = (() => {
       (s.battles || []).forEach(b => keys.add(b.c));
       (s.marks || []).forEach(m => keys.add(m.c));
     });
+    attach();
+    const hb = slide.hb, uid = "cq" + Math.random().toString(36).slice(2, 7);
     const L0 = land();
     const base = L0
       ? `<rect class="m-sea" x="-2000" y="-2000" width="${W + 4000}" height="${H + 4000}"/><path class="m-land" d="${L0}"/>`
       : `<rect class="m-land" x="-2000" y="-2000" width="${W + 4000}" height="${H + 4000}"/>${SEAS.map(s => `<path class="m-sea" d="${poly(s)}"/>`).join("")}<path class="m-isl" d="${poly(BRIT)}"/><path class="m-isl" d="${poly(IRL)}"/>`;
     host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(tr(slide.title) || "")}">
       ${base}
+      <g class="l-state"></g><g class="l-cqo"></g><g class="l-cq"></g>
       ${LAKES.map(s => `<path class="m-lake" d="${poly(s)}"/>`).join("")}
       ${RIV.map(r => `<path class="m-riv" d="${pl(r)}"/>`).join("")}
-      <g class="l-st"></g><g class="l-old"></g><g class="l-cur"></g><g class="l-city"></g><g class="l-dyn"></g>
+      <g class="l-st"></g><g class="l-lab"></g><g class="l-old"></g><g class="l-cur"></g><g class="l-city"></g><g class="l-dyn"></g>
     </svg>`;
     const svg = host.querySelector("svg");
     const Lr = n => svg.querySelector(".l-" + n);
-    const st = Lr("st"), old = Lr("old"), cur = Lr("cur"), city = Lr("city"), dyn = Lr("dyn");
+    const st = Lr("st"), old = Lr("old"), cur = Lr("cur"), city = Lr("city"), dyn = Lr("dyn"), stG = Lr("state"), cqo = Lr("cqo"), cq = Lr("cq"), lab = Lr("lab");
     let vb = [0, 0, W, H], k = 1, gen = 0;
     const pins = new Set(), regs = [];
 
@@ -179,12 +191,12 @@ window.HMap = (() => {
     }
     const txt = (t, x, y, a, cls) => `<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${esc(t)}</text>`;
     MT.forEach(([lo, la]) => { const [x, y] = P(lo, la); pin(st, x, y, `<path class="mt" d="M-10,5 L-3,-6 L1,0 L5,-5 L11,5"/>`); });
-    REG.forEach(r => { const [x, y] = P(r[2], r[3]); const g = pin(st, x, y, txt(r[li === 0 ? 1 : 0], 0, 0, "middle", "reg")); g._lvl = r[4]; regs.push(g); });
+    if (!hb) REG.forEach(r => { const [x, y] = P(r[2], r[3]); const g = pin(st, x, y, txt(r[li === 0 ? 1 : 0], 0, 0, "middle", "reg")); g._lvl = r[4]; regs.push(g); });
     SEAL.forEach(r => { const [x, y] = P(r[2], r[3]); pin(st, x, y, txt(r[li === 0 ? 1 : 0], 0, 0, "middle", "seal")); });
     keys.forEach(key => {
       const c = C[key]; if (!c) return;
       const [x, y] = P(c[2], c[3]);
-      const o = { r: [9, 5, "start"], l: [-9, 5, "end"], t: [0, -11, "middle"], b: [0, 21, "middle"] }[c[4] || "r"];
+      const o = { r: [14, 5, "start"], l: [-14, 5, "end"], t: [0, -11, "middle"], b: [0, 21, "middle"] }[c[4] || "r"];
       pin(city, x, y, (c[5] ? "" : `<circle r="5"/>`) + txt(c[li], o[0], o[1], o[2], c[5] ? "ghost" : "cname"), "city");
     });
     const cp = key => { const c = C[key]; if (!c) { console.warn("city?", key); return P(60, 40); } return P(c[2], c[3]); };
@@ -208,15 +220,13 @@ window.HMap = (() => {
     function arrow(layer, a, color, cls) {
       const q = a[a.length - 1], p = a[Math.max(0, a.length - 4)];
       const ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
-      pin(layer, q[0], q[1], `<g class="${cls}"><path d="M2,0 L-15,-9 L-10,0 L-15,9Z" fill="${color}" stroke="#0b1a2e" stroke-width="1.5"/></g>`, "", ang);
+      pin(layer, q[0], q[1], `<g class="${cls}"><path d="M2,0 L-15,-9 L-10,0 L-15,9Z" fill="${color}" stroke="#fff" stroke-width="2"/></g>`, "", ang);
     }
     const norm = r => Array.isArray(r) ? { p: r } : r;
     function pathEl(layer, color, cls, dashed) {
-      const e = document.createElementNS(NS, "path");
-      e.setAttribute("class", "route " + cls + (dashed ? " dash" : ""));
-      e.setAttribute("stroke", color);
-      layer.appendChild(e);
-      return e;
+      const mk = (c, col) => { const e = document.createElementNS(NS, "path"); e.setAttribute("class", c); e.setAttribute("stroke", col); layer.appendChild(e); return e; };
+      const a = mk("route case " + cls, "#fff"), b = mk("route " + cls + (dashed ? " dash" : ""), color);
+      return { setAttribute(k, v) { a.setAttribute(k, v); b.setAttribute(k, v); } };
     }
     function battle(layer, b, fresh) {
       const [x, y] = cp(b.c);
@@ -225,6 +235,65 @@ window.HMap = (() => {
     function mark(layer, m, fresh) {
       const [x, y] = cp(m.c);
       pin(layer, x, y, `<g class="${fresh ? "pop" : "dim"}">${fresh ? `<circle class="pulse gold" r="22"/>` : ""}<circle class="ring" r="12"/>${m.t ? txt(tr(m.t), 0, fresh ? 38 : 32, "middle", "mtxt") : ""}</g>`);
+    }
+    /* ---- davlatlar: rangli hududlar ---- */
+    let curKey = null, curStates = [];
+    const keyAt = i => hb ? (Array.isArray(hb.y) ? hb.y[i] : hb.y) : null;
+    const cqAt = i => hb && hb.q && hb.q[i] || null;
+    const el = (tag, at, par) => { const e = document.createElementNS(NS, tag); for (const n in at) e.setAttribute(n, at[n]); par && par.appendChild(e); return e; };
+    async function showStates(i, g) {
+      const key = keyAt(i); if (!key) return;
+      if (key !== curKey) {
+        const data = await snapLoad(key);
+        if (g !== gen) return;
+        curKey = key;
+        const G = el("g", { class: "snap" }, stG);
+        curStates = data.map(d => ({ n: d[2], id: d[3], c: d[0], b: d[4], e: el("path", { d: d[1], fill: PAL[d[0]], class: "state" }, G) }));
+        const olds = [...stG.children].filter(x => x !== G);
+        setTimeout(() => olds.forEach(x => x.remove()), reduce ? 0 : 750);
+      }
+      cqo.innerHTML = "";
+      for (let j = 0; j < i; j++) if (keyAt(j) === key) (cqAt(j) || []).forEach(q => q && el("path", { d: q[1], fill: PAL[q[0]], class: "state cqd" }, cqo));
+    }
+    function labels(v) {
+      clear(lab); if (!hb || !curStates.length) return;
+      const B = box(v), w = svg.clientWidth || 800, h = svg.clientHeight || 450, sc = Math.min(w / B[2], h / B[3]);
+      const X0 = B[0] + B[2] / 2 - w / sc / 2, Y0 = B[1] + B[3] / 2 - h / sc / 2, W1 = w / sc, H1 = h / sc, nx = 34, ny = 20;
+      const pt = svg.createSVGPoint(), own = new Map(), cqs = [...cqo.children, ...cq.querySelectorAll(".cqd")];
+      const cx = [...keys].map(k => C[k] && P(C[k][2], C[k][3])).filter(Boolean);
+      const vis = curStates.filter(s => s.n && s.b[2] > X0 && s.b[0] < X0 + W1 && s.b[3] > Y0 && s.b[1] < Y0 + H1);
+      const cell = {};
+      for (let a = 1; a < nx; a++) for (let b = 1; b < ny; b++) {
+        if (b > ny * .72 && a < nx * .5) continue;               /* matn oynasi ostida qolmasin */
+        pt.x = X0 + W1 * a / nx; pt.y = Y0 + H1 * b / ny;
+        if (cqs.some(e => e.isPointInFill(pt))) continue;
+        const s = vis.find(s => pt.x > s.b[0] && pt.x < s.b[2] && pt.y > s.b[1] && pt.y < s.b[3] && s.e.isPointInFill(pt));
+        if (s) { cell[a + "," + b] = s; if (!own.has(s)) own.set(s, []); own.get(s).push([a, b, pt.x, pt.y]); }
+      }
+      const placed = [];
+      [...own].sort((p, q) => q[1].length - p[1].length).slice(0, 16).forEach(([s, L]) => {
+        const nm = s.n[li], fs = L.length > 60 ? 21 : L.length > 22 ? 17 : L.length > 6 ? 14 : 12, need = nm.length * fs * .3 / sc;
+        let best = null, bs = -1e9;
+        L.forEach(([a, b, x, y]) => {
+          let r = 0; while (r < 9 && cell[(a - r - 1) + "," + b] === s && cell[(a + r + 1) + "," + b] === s) r++;
+          let v2 = 0; while (v2 < 4 && cell[a + "," + (b - v2 - 1)] === s && cell[a + "," + (b + v2 + 1)] === s) v2++;
+          let sco = Math.min(r * W1 / nx, need) / need * 5 + v2 * .8;
+          cx.forEach(c => { const dx = Math.abs(c[0] - x) * sc, dy = Math.abs(c[1] - y) * sc; if (dx < need * sc + 45 && dy < 24) sco -= 2.2; });
+          placed.forEach(c => { if (Math.abs(c[0] - x) < need + c[2] && Math.abs(c[1] - y) * sc < 26) sco -= 7; });
+          if (x - need < X0 || x + need > X0 + W1) sco -= 4;
+          if (sco > bs) { bs = sco; best = [x, y]; }
+        });
+        if (!best || bs < -4) return;
+        placed.push([best[0], best[1], need]);
+        pin(lab, best[0], best[1], `<text text-anchor="middle" dominant-baseline="middle" class="stn" style="font-size:${fs}px">${esc(nm)}</text>`);
+      });
+    }
+    function conquer(q) {
+      if (!q) return null;
+      const id = uid + "_" + cq.children.length, G = el("g", {}, cq);
+      el("path", { d: q[1] }, el("clipPath", { id }, G));
+      const st = el("path", { fill: "none", stroke: PAL[q[0]], "stroke-width": q[2], "stroke-linecap": "round", "stroke-linejoin": "round", "clip-path": `url(#${id})` }, G);
+      const pre = q[3] || ""; return { draw: d => st.setAttribute("d", pre + d), end() { st.remove(); el("path", { d: q[1], fill: PAL[q[0]], class: "state cqd flash" }, G); } };
     }
     function drawOld(s) {
       const color = COL[s.color || "gold"];
@@ -236,36 +305,44 @@ window.HMap = (() => {
       (s.battles || []).forEach(b => battle(dyn, { c: b.c, t: b.t }, false));
       if (s.keep) (s.marks || []).forEach(m => mark(dyn, m, false));
     }
-    async function animRoute(r, color, g) {
-      const R = route(r), el = pathEl(cur, color, "now", r.dashed);
+    async function animRoute(r, color, g, q) {
+      const R = route(r), ln = pathEl(cur, color, "now", r.dashed), war = conquer(q);
       const tok = pin(dyn, R.pts[0][0], R.pts[0][1], `<circle r="11" fill="${color}" stroke="#0b1a2e" stroke-width="3"/><path d="M-2,6 V-13 L10,-9 L-2,-5" fill="#fff" stroke="#0b1a2e" stroke-width="1.5"/>`, "tok");
       const n = R.pts.length, dur = reduce ? 1 : Math.min(2800, 700 + R.len / k * 2.2), t0 = performance.now();
       while (true) {
         await frame();
         if (g !== gen) return;
         const t = Math.min(1, (performance.now() - t0) / dur), m = Math.max(2, Math.round(ease(t) * (n - 1)) + 1);
-        el.setAttribute("d", dOf(R.pts, m));
+        const dd = dOf(R.pts, m); ln.setAttribute("d", dd); war && war.draw(dd);
         tok._x = R.pts[m - 1][0]; tok._y = R.pts[m - 1][1]; place(tok);
         if (t >= 1) break;
       }
       tok.remove(); pins.delete(tok);
       arrow(cur, R.pts, color, "pop");
+      war && war.end();
     }
     async function go(i) {
       const g = ++gen, steps = slide.steps || [];
-      clear(old); clear(cur); clear(dyn);
+      clear(old); clear(cur); clear(dyn); clear(lab); cq.innerHTML = "";
       for (let j = 0; j < i; j++) drawOld(steps[j]);
       const s = steps[i] || {};
       let v = slide.view || FULL;
       for (let j = 0; j <= i; j++) if (steps[j] && steps[j].view) v = steps[j].view;
       tweenTo(v);
-      await sleep(reduce ? 0 : 650);
+      await Promise.all([showStates(i, g), sleep(reduce ? 0 : 650)]);
       if (g !== gen) return;
+      await sleep(reduce ? 0 : 400);
+      if (g !== gen) return;
+      labels(v);
       const color = COL[s.color || "gold"];
+      const Q = cqAt(i); let ri = 0;
       for (const r of (s.routes || []).map(norm)) {
-        await animRoute(r, r.color ? COL[r.color] : color, g);
+        await animRoute(r, r.color ? COL[r.color] : color, g, Q && Q[ri]);
         if (g !== gen) return;
+        ri++;
       }
+      if (Q && !(s.routes || []).length) Q.forEach(q => { const w = conquer(q); w && w.end(); });
+      if (Q) labels(v);
       (s.battles || []).forEach(b => battle(dyn, b, true));
       (s.marks || []).forEach(m => mark(dyn, m, true));
     }
@@ -275,7 +352,7 @@ window.HMap = (() => {
   }
 
   function hero(host, lang) {
-    const ctl = create(host, { title: ["Карта походов", "Yurishlar xaritasi"], view: [-6, 18, 122, 60], steps: [{ routes: [["makka", "damashq", "bagdod", "marv", "samarqand"], ["qoraqurum", "samarqand", "urganch", "saroy", "kiyev"], ["parij", "konstantinopol", "antioxiya", "quddus"], ["samarqand", "kobul", "dehli"]], battles: [{ c: "talas" }, { c: "quddus" }, { c: "dandanakan" }] }] }, lang);
+    const ctl = create(host, { title: ["Карта походов", "Yurishlar xaritasi"], view: [-6, 18, 122, 60], hb: { y: "c1206" }, steps: [{ routes: [["makka", "damashq", "bagdod", "marv", "samarqand"], ["qoraqurum", "samarqand", "urganch", "saroy", "kiyev"], ["parij", "konstantinopol", "antioxiya", "quddus"], ["samarqand", "kobul", "dehli"]], battles: [{ c: "talas" }, { c: "quddus" }, { c: "dandanakan" }] }] }, lang);
     ctl.go(0);
     return ctl;
   }
