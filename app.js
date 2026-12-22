@@ -24,7 +24,7 @@
     heroT: ["Входите на урок без подготовки — всё уже готово", "Darsga tayyorgarliksiz kiring — hammasi tayyor"],
     heroL: ["Выберите класс и тему, затем ведите урок кнопкой «Далее»: повторение, живая карта и анимации, игры, вопросы.", "Sinf va mavzuni tanlang, so'ng darsni «Davom» tugmasi bilan olib boring: takrorlash, jonli xarita va animatsiyalar, o'yinlar, savol-javob."],
     choose: ["Выберите класс", "Sinfni tanlang"],
-    gNote: ["Готовы: 6 класс — История Древнего мира; 7 класс — История Узбекистана и Всемирная история; 8 и 9 классы — История Узбекистана и Всемирная история. Другие классы добавятся по учебникам.", "Tayyor: 6-sinf — Qadimgi dunyo tarixi; 7-sinf — O'zbekiston tarixi va Jahon tarixi; 8- va 9-sinf — O'zbekiston tarixi va Jahon tarixi. Boshqa sinflar darsliklar asosida qo'shiladi."],
+    gNote: ["Готовы: 5 класс — Рассказы из истории; 6 класс — История Древнего мира; 7, 8 и 9 классы — История Узбекистана и Всемирная история; 10 и 11 классы — Всемирная история. Другие курсы добавятся по учебникам.", "Tayyor: 5-sinf — Tarixdan hikoyalar; 6-sinf — Qadimgi dunyo tarixi; 7-, 8- va 9-sinf — O'zbekiston tarixi va Jahon tarixi; 10- va 11-sinf — Jahon tarixi. Boshqa kurslar darsliklar asosida qo'shiladi."],
     waiting: ["Учебник ожидается", "Darslik kutilmoqda"],
     notReady: ["Уроки по этому предмету будут добавлены по учебнику.", "Bu fan bo'yicha darslar darslik asosida qo'shiladi."],
     back: ["← Классы", "← Sinflar"],
