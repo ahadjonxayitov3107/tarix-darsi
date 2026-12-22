@@ -376,7 +376,7 @@ COURSES["10-jahon"].topics.push(
   sub: ["Великая депрессия и «Новый курс»", "Buyuk depressiya va «Yangi yo'l»"],
   slides: [
     { type: "timeline", title: ["От процветания к кризису", "Farovonlikdan inqirozga"], events: [
-      { y: "1920-е", t: ["«Ревущие двадцатые»: автомобили, радио, джаз", "«Shovqinli yigirmanchi yillar»: avtomobil, radio, jaz"] },
+      { y: ["1920-е", "1920-yillar"], t: ["«Ревущие двадцатые»: автомобили, радио, джаз", "«Shovqinli yigirmanchi yillar»: avtomobil, radio, jaz"] },
       { y: "24.10.1929", t: ["«Чёрный четверг» — крах биржи Нью-Йорка", "«Qora payshanba» — Nyu-York birjasining qulashi"] },
       { y: "1932", t: ["В США — 13–15 млн безработных", "AQShda — 13–15 mln ishsiz"] },
       { y: "1933", t: ["Франклин Рузвельт: «Новый курс»", "Franklin Ruzvelt: «Yangi yo'l»"] }

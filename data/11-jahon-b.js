@@ -11,7 +11,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["Сервисная модель", "Xizmatlar modeli"], t: ["IT и услуги (Индия — Бангалор).", "IT va xizmatlar (Hindiston — Bangalor)."] }
     ]},
     { type: "map", title: ["Новые центры роста", "Yangi o'sish markazlari"], steps: [
-      { view: [-90, -40, 150, 45], year: "XXI в.", text: ["Шэньчжэнь, Бангалор, Сингапур, Дубай, Сан-Паулу — символы нового Юга.", "Shenchjen, Bangalor, Singapur, Dubay, San-Paulu — yangi Janub ramzlari."], marks: [{ c: "shenchjen", t: ["Шэньчжэнь", "Shenchjen"] }, { c: "bangalor", t: ["Бангалор", "Bangalor"] }, { c: "singapur", t: ["Сингапур", "Singapur"] }, { c: "dubay", t: ["Дубай", "Dubay"] }, { c: "sanpaulu", t: ["Сан-Паулу", "San-Paulu"] }] }
+      { view: [-90, -40, 150, 45], year: ["XXI в.", "XXI asr"], text: ["Шэньчжэнь, Бангалор, Сингапур, Дубай, Сан-Паулу — символы нового Юга.", "Shenchjen, Bangalor, Singapur, Dubay, San-Paulu — yangi Janub ramzlari."], marks: [{ c: "shenchjen", t: ["Шэньчжэнь", "Shenchjen"] }, { c: "bangalor", t: ["Бангалор", "Bangalor"] }, { c: "singapur", t: ["Сингапур", "Singapur"] }, { c: "dubay", t: ["Дубай", "Dubay"] }, { c: "sanpaulu", t: ["Сан-Паулу", "San-Paulu"] }] }
     ]},
     { type: "points", title: ["Проблемы", "Muammolar"], items: [
       { h: ["Бедность", "Qashshoqlik"], t: ["Около 700 млн человек живут в крайней бедности.", "700 mlnga yaqin odam o'ta qashshoqlikda yashaydi."] },
@@ -171,7 +171,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["Наследие Бабуридов", "Boburiylar merosi"], t: ["Тадж-Махал, Красный форт — связь с Узбекистаном.", "Toj Mahal, Qizil qal'a — O'zbekiston bilan bog'liqlik."] }
     ]},
     { type: "map", title: ["Индия", "Hindiston"], steps: [
-      { view: [65, 5, 92, 34], year: "XXI в.", text: ["Дели, Мумбаи, Бангалор, Калькутта; в Агре — Тадж-Махал.", "Dehli, Mumbay, Bangalor, Kalkutta; Agrada — Toj Mahal."], marks: [{ c: "dehli", t: ["Дели", "Dehli"] }, { c: "bombey", t: ["Мумбаи", "Mumbay"] }, { c: "bangalor", t: ["Бангалор", "Bangalor"] }, { c: "agra", t: ["Тадж-Махал", "Toj Mahal"] }] }
+      { view: [65, 5, 92, 34], year: ["XXI в.", "XXI asr"], text: ["Дели, Мумбаи, Бангалор, Калькутта; в Агре — Тадж-Махал.", "Dehli, Mumbay, Bangalor, Kalkutta; Agrada — Toj Mahal."], marks: [{ c: "dehli", t: ["Дели", "Dehli"] }, { c: "bombey", t: ["Мумбаи", "Mumbay"] }, { c: "bangalor", t: ["Бангалор", "Bangalor"] }, { c: "agra", t: ["Тадж-Махал", "Toj Mahal"] }] }
     ]}
   ],
   recap: [
@@ -206,7 +206,7 @@ COURSES["11-jahon"].topics.push(
       { y: "6.02.2023", t: ["Разрушительное землетрясение на юго-востоке", "Janubi-sharqdagi vayronkor zilzila"] }
     ]},
     { type: "map", title: ["Турция", "Turkiya"], steps: [
-      { view: [24, 34, 46, 43], year: "XXI в.", text: ["Анкара — столица, Стамбул — крупнейший город на двух континентах.", "Anqara — poytaxt, Istanbul — ikki qit'adagi eng katta shahar."], marks: [{ c: "anqara", t: ["Анкара", "Anqara"] }, { c: "istanbul", t: ["Стамбул", "Istanbul"] }, { c: "izmir", t: ["Измир", "Izmir"] }] }
+      { view: [24, 34, 46, 43], year: ["XXI в.", "XXI asr"], text: ["Анкара — столица, Стамбул — крупнейший город на двух континентах.", "Anqara — poytaxt, Istanbul — ikki qit'adagi eng katta shahar."], marks: [{ c: "anqara", t: ["Анкара", "Anqara"] }, { c: "istanbul", t: ["Стамбул", "Istanbul"] }, { c: "izmir", t: ["Измир", "Izmir"] }] }
     ]},
     { type: "points", title: ["Турция и тюркский мир", "Turkiya va turkiy dunyo"], items: [
       { h: ["ОТГ", "TDT"], t: ["Узбекистан — полноправный член с 2019 г.", "O'zbekiston 2019-yildan to'laqonli a'zo."] },
@@ -249,7 +249,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["Нефть и газ", "Neft va gaz"], t: ["Огромные запасы; Ормузский пролив — ключ к нефти Залива.", "Ulkan zaxiralar; Hurmuz bo'g'ozi — ko'rfaz neftining kaliti."] }
     ]},
     { type: "map", title: ["Иран", "Eron"], steps: [
-      { view: [43, 24, 64, 40], year: "XXI в.", text: ["Тегеран, Исфахан, Тебриз, Мешхед; Ормузский пролив у Бендер-Аббаса.", "Tehron, Isfahon, Tabriz, Mashhad; Hurmuz bo'g'ozi Bandar-Abbos yonida."], marks: [{ c: "tehron", t: ["Тегеран", "Tehron"] }, { c: "isfahon", t: ["Исфахан", "Isfahon"] }, { c: "mashhad", t: ["Мешхед", "Mashhad"] }, { c: "bandaabbos", t: ["Ормуз", "Hurmuz"] }] }
+      { view: [43, 24, 64, 40], year: ["XXI в.", "XXI asr"], text: ["Тегеран, Исфахан, Тебриз, Мешхед; Ормузский пролив у Бендер-Аббаса.", "Tehron, Isfahon, Tabriz, Mashhad; Hurmuz bo'g'ozi Bandar-Abbos yonida."], marks: [{ c: "tehron", t: ["Тегеран", "Tehron"] }, { c: "isfahon", t: ["Исфахан", "Isfahon"] }, { c: "mashhad", t: ["Мешхед", "Mashhad"] }, { c: "bandaabbos", t: ["Ормуз", "Hurmuz"] }] }
     ]}
   ],
   recap: [
@@ -283,7 +283,7 @@ COURSES["11-jahon"].topics.push(
     ]},
     { type: "map", title: ["Транспортные проекты", "Transport loyihalari"], steps: [
       { view: [58, 22, 76, 43], year: "2011", text: ["Железная дорога Хайратон — Мазари-Шариф построена Узбекистаном.", "Hayraton — Mozori Sharif temir yo'lini O'zbekiston qurdi."], routes: [["termiz", "mozorisharif"]], marks: [{ c: "mozorisharif", t: ["Мазари-Шариф", "Mozori Sharif"] }] },
-      { view: [58, 22, 76, 43], year: "проект", text: ["Трансафганская дорога Термез — Кабул — Пешавар: выход к портам Пакистана.", "Termiz — Kobul — Peshovar Transafg'on yo'li: Pokiston portlariga chiqish."], routes: [["termiz", "mozorisharif", "kobul", "islomobod", "karachi"]], marks: [{ c: "karachi", t: ["Порт Карачи", "Karachi porti"] }] }
+      { view: [58, 22, 76, 43], year: ["проект", "loyiha"], text: ["Трансафганская дорога Термез — Кабул — Пешавар: выход к портам Пакистана.", "Termiz — Kobul — Peshovar Transafg'on yo'li: Pokiston portlariga chiqish."], routes: [["termiz", "mozorisharif", "kobul", "islomobod", "karachi"]], marks: [{ c: "karachi", t: ["Порт Карачи", "Karachi porti"] }] }
     ]},
     { type: "points", title: ["Пакистан", "Pokiston"], items: [
       { h: ["Ядерная держава", "Yadro davlati"], t: ["С 1998 г.; спор с Индией из-за Кашмира.", "1998-yildan; Kashmir tufayli Hindiston bilan nizo."] },
@@ -439,7 +439,7 @@ COURSES["11-jahon"].topics.push(
     ]},
     { type: "map", title: ["Латинская Америка", "Lotin Amerikasi"], steps: [
       { view: [-115, -56, -30, 33], year: "1991", text: ["МЕРКОСУР — общий рынок Бразилии, Аргентины, Уругвая, Парагвая.", "MERKOSUR — Braziliya, Argentina, Urugvay, Paragvay umumiy bozori."], marks: [{ c: "braziliya", t: ["Бразилия", "Braziliya"] }, { c: "buenosayres", t: ["Аргентина", "Argentina"] }] },
-      { view: [-115, -56, -30, 33], year: "XXI в.", text: ["Венесуэла: нефть и глубокий кризис; Мексика — промышленность у границы США.", "Venesuela: neft va chuqur inqiroz; Meksika — AQSh chegarasidagi sanoat."], marks: [{ c: "karakas", t: ["Венесуэла", "Venesuela"] }, { c: "meksiko", t: ["Мехико", "Mexiko"] }, { c: "santyago", t: ["Чили", "Chili"] }] }
+      { view: [-115, -56, -30, 33], year: ["XXI в.", "XXI asr"], text: ["Венесуэла: нефть и глубокий кризис; Мексика — промышленность у границы США.", "Venesuela: neft va chuqur inqiroz; Meksika — AQSh chegarasidagi sanoat."], marks: [{ c: "karakas", t: ["Венесуэла", "Venesuela"] }, { c: "meksiko", t: ["Мехико", "Mexiko"] }, { c: "santyago", t: ["Чили", "Chili"] }] }
     ]},
     { type: "points", title: ["Проблемы", "Muammolar"], items: [
       { h: ["Неравенство", "Tengsizlik"], t: ["Фавелы рядом с небоскрёбами.", "Osmono'parlar yonida favelalar."] },
@@ -478,7 +478,7 @@ COURSES["11-jahon"].topics.push(
       { y: "2021", t: ["Африканская зона свободной торговли", "Afrika erkin savdo zonasi"] }
     ]},
     { type: "map", title: ["Африка сегодня", "Bugungi Afrika"], steps: [
-      { view: [-25, -38, 55, 38], year: "XXI в.", text: ["Нигерия — самая населённая; Эфиопия — штаб Африканского союза; ЮАР — самая развитая.", "Nigeriya — eng ko'p aholili; Efiopiya — Afrika ittifoqi qarorgohi; JAR — eng rivojlangan."], marks: [{ c: "abuja", t: ["Нигерия", "Nigeriya"] }, { c: "addisabeba", t: ["Африканский союз", "Afrika ittifoqi"] }, { c: "pretoriya", t: ["ЮАР", "JAR"] }, { c: "nayrobi", t: ["Кения", "Keniya"] }, { c: "kigali", t: ["Руанда", "Ruanda"] }] }
+      { view: [-25, -38, 55, 38], year: ["XXI в.", "XXI asr"], text: ["Нигерия — самая населённая; Эфиопия — штаб Африканского союза; ЮАР — самая развитая.", "Nigeriya — eng ko'p aholili; Efiopiya — Afrika ittifoqi qarorgohi; JAR — eng rivojlangan."], marks: [{ c: "abuja", t: ["Нигерия", "Nigeriya"] }, { c: "addisabeba", t: ["Африканский союз", "Afrika ittifoqi"] }, { c: "pretoriya", t: ["ЮАР", "JAR"] }, { c: "nayrobi", t: ["Кения", "Keniya"] }, { c: "kigali", t: ["Руанда", "Ruanda"] }] }
     ]},
     { type: "points", title: ["Возможности", "Imkoniyatlar"], items: [
       { h: ["Молодёжь", "Yoshlar"], t: ["Средний возраст — около 19 лет.", "O'rtacha yosh — 19 ga yaqin."] },
@@ -519,7 +519,7 @@ COURSES["11-jahon"].topics.push(
       { y: "2008", t: ["Мировой финансовый кризис", "Jahon moliyaviy inqirozi"] },
       { y: "2015", t: ["Миграционный кризис в Европе", "Yevropadagi migratsiya inqirozi"] },
       { y: "2020–2022", t: ["Пандемия COVID-19 — около 7 млн погибших", "COVID-19 pandemiyasi — 7 mlnga yaqin halok"] },
-      { y: "XXI в.", t: ["Изменение климата, киберугрозы, ядерное оружие", "Iqlim o'zgarishi, kibertahdidlar, yadro quroli"] }
+      { y: ["XXI в.", "XXI asr"], t: ["Изменение климата, киберугрозы, ядерное оружие", "Iqlim o'zgarishi, kibertahdidlar, yadro quroli"] }
     ]},
     { type: "map", title: ["Пандемия", "Pandemiya"], steps: [
       { view: [-130, -40, 150, 65], year: "2019–2020", text: ["Вирус из Уханя за три месяца охватил весь мир.", "Uxandan chiqqan virus uch oyda butun dunyoni qamrab oldi."], marks: [{ c: "uxan", t: ["Ухань", "Uxan"] }], routes: [["uxan", "milan"], ["uxan", "nyuyork"], ["uxan", "tehron"], ["uxan", "sanpaulu"]] }

@@ -19,7 +19,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["ООН", "BMT"], t: ["193 государства-члена; Узбекистан — член ООН с 2 марта 1992 г.", "193 a'zo davlat; O'zbekiston 1992-yil 2-martdan BMT a'zosi."] }
     ]},
     { type: "map", title: ["Центры силы", "Kuch markazlari"], steps: [
-      { view: [-130, -40, 150, 65], year: "XXI в.", text: ["США, ЕС, Китай, Россия, Индия, Япония — крупнейшие игроки.", "AQSh, YeI, Xitoy, Rossiya, Hindiston, Yaponiya — yirik o'yinchilar."], marks: [{ c: "vashington", t: ["США", "AQSh"] }, { c: "bryussel", t: ["ЕС", "YeI"] }, { c: "pekin", t: ["Китай", "Xitoy"] }, { c: "moskva", t: ["Россия", "Rossiya"] }, { c: "dehli", t: ["Индия", "Hindiston"] }, { c: "tokio", t: ["Япония", "Yaponiya"] }] },
+      { view: [-130, -40, 150, 65], year: ["XXI в.", "XXI asr"], text: ["США, ЕС, Китай, Россия, Индия, Япония — крупнейшие игроки.", "AQSh, YeI, Xitoy, Rossiya, Hindiston, Yaponiya — yirik o'yinchilar."], marks: [{ c: "vashington", t: ["США", "AQSh"] }, { c: "bryussel", t: ["ЕС", "YeI"] }, { c: "pekin", t: ["Китай", "Xitoy"] }, { c: "moskva", t: ["Россия", "Rossiya"] }, { c: "dehli", t: ["Индия", "Hindiston"] }, { c: "tokio", t: ["Япония", "Yaponiya"] }] },
       { view: [-130, -40, 150, 65], year: "2001", text: ["ШОС — штаб-квартира в Пекине; Региональная антитеррористическая структура — в Ташкенте.", "ShHT — qarorgohi Pekinda; Mintaqaviy aksilterror tuzilmasi — Toshkentda."], marks: [{ c: "shanxay", t: ["Шанхай, 2001", "Shanxay, 2001"] }, { c: "toshkent", t: ["РАТС ШОС", "ShHT MATT"] }] }
     ]}
   ],
@@ -49,7 +49,7 @@ COURSES["11-jahon"].topics.push(
     { type: "timeline", title: ["Конец лагеря", "Lagerning tugashi"], events: [
       { y: "1989", t: ["Революции в Польше, Венгрии, ГДР, Чехословакии, Болгарии, Румынии", "Polsha, Vengriya, GDR, Chexoslovakiya, Bolgariya, Ruminiyada inqiloblar"] },
       { y: "3.10.1990", t: ["Объединение Германии", "Germaniyaning birlashuvi"] },
-      { y: "июнь 1991", t: ["Распущен Совет экономической взаимопомощи (СЭВ)", "O'zaro iqtisodiy yordam kengashi (O'IYoK) tarqatildi"] },
+      { y: ["июнь 1991", "1991-yil iyun"], t: ["Распущен Совет экономической взаимопомощи (СЭВ)", "O'zaro iqtisodiy yordam kengashi (O'IYoK) tarqatildi"] },
       { y: "1.07.1991", t: ["Распущен Варшавский договор", "Varshava shartnomasi tarqatildi"] },
       { y: "1993", t: ["Мирный «развод» Чехии и Словакии", "Chexiya va Slovakiyaning tinch «ajrashuvi»"] }
     ]},
@@ -141,7 +141,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["Связи с Узбекистаном", "O'zbekiston bilan aloqalar"], t: ["Торговля, трудовая миграция, энергетика.", "Savdo, mehnat migratsiyasi, energetika."] }
     ]},
     { type: "map", title: ["Россия", "Rossiya"], steps: [
-      { view: [20, 38, 140, 70], year: "XXI в.", text: ["Крупнейшая по площади страна мира — 17 млн км².", "Maydoni bo'yicha dunyodagi eng katta davlat — 17 mln km²."], marks: [{ c: "moskva", t: ["Москва", "Moskva"] }, { c: "peterburg", t: ["Санкт-Петербург", "Sankt-Peterburg"] }, { c: "vladivostok", t: ["Владивосток", "Vladivostok"] }] }
+      { view: [20, 38, 140, 70], year: ["XXI в.", "XXI asr"], text: ["Крупнейшая по площади страна мира — 17 млн км².", "Maydoni bo'yicha dunyodagi eng katta davlat — 17 mln km²."], marks: [{ c: "moskva", t: ["Москва", "Moskva"] }, { c: "peterburg", t: ["Санкт-Петербург", "Sankt-Peterburg"] }, { c: "vladivostok", t: ["Владивосток", "Vladivostok"] }] }
     ]}
   ],
   recap: [
@@ -458,7 +458,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["Культура", "Madaniyat"], t: ["Лувр — самый посещаемый музей мира; франкофония.", "Luvr — dunyoning eng ko'p tashrif buyuriladigan muzeyi; frankofoniya."] }
     ]},
     { type: "map", title: ["Франция в Европе", "Yevropadagi Fransiya"], steps: [
-      { view: [-6, 41, 10, 52], year: "XXI в.", text: ["Париж, Страсбург (Европарламент), Лион, Марсель.", "Parij, Strasburg (Yevroparlament), Lion, Marsel."], marks: [{ c: "parij", t: ["Париж", "Parij"] }, { c: "strasburg", t: ["Страсбург", "Strasburg"] }, { c: "marsel", t: ["Марсель", "Marsel"] }] }
+      { view: [-6, 41, 10, 52], year: ["XXI в.", "XXI asr"], text: ["Париж, Страсбург (Европарламент), Лион, Марсель.", "Parij, Strasburg (Yevroparlament), Lion, Marsel."], marks: [{ c: "parij", t: ["Париж", "Parij"] }, { c: "strasburg", t: ["Страсбург", "Strasburg"] }, { c: "marsel", t: ["Марсель", "Marsel"] }] }
     ]}
   ],
   recap: [
@@ -497,7 +497,7 @@ COURSES["11-jahon"].topics.push(
       { h: ["Туризм", "Turizm"], t: ["Больше всего объектов ЮНЕСКО в мире.", "Dunyoda eng ko'p YUNESKO obyektlari."] }
     ]},
     { type: "map", title: ["Италия", "Italiya"], steps: [
-      { view: [5, 36, 20, 47.5], year: "XXI в.", text: ["Рим — столица; Ватикан — государство внутри города.", "Rim — poytaxt; Vatikan — shahar ichidagi davlat."], marks: [{ c: "rim", t: ["Рим и Ватикан", "Rim va Vatikan"] }, { c: "milan", t: ["Милан", "Milan"] }, { c: "neapol", t: ["Неаполь", "Neapol"] }, { c: "venetsiya", t: ["Венеция", "Venetsiya"] }] }
+      { view: [5, 36, 20, 47.5], year: ["XXI в.", "XXI asr"], text: ["Рим — столица; Ватикан — государство внутри города.", "Rim — poytaxt; Vatikan — shahar ichidagi davlat."], marks: [{ c: "rim", t: ["Рим и Ватикан", "Rim va Vatikan"] }, { c: "milan", t: ["Милан", "Milan"] }, { c: "neapol", t: ["Неаполь", "Neapol"] }, { c: "venetsiya", t: ["Венеция", "Venetsiya"] }] }
     ]}
   ],
   recap: [

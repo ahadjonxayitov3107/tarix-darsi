@@ -19,7 +19,7 @@ COURSES["10-jahon"].topics.push(
     ]},
     { type: "map", title: ["Юг и Север", "Janub va Shimol"], steps: [
       { view: [-12, 34, 32, 66], year: "1974–1975", text: ["Лиссабон, Афины, Мадрид — переход к демократии.", "Lissabon, Afina, Madrid — demokratiyaga o'tish."], marks: [{ c: "lissabon", t: ["1974", "1974"] }, { c: "madrid", t: ["1975", "1975"] }, { c: "afina", t: ["1974", "1974"] }] },
-      { view: [-12, 34, 32, 66], year: "XX в.", text: ["Стокгольм, Осло, Копенгаген, Хельсинки — «государства всеобщего благосостояния».", "Stokgolm, Oslo, Kopengagen, Xelsinki — «umumiy farovonlik davlatlari»."], marks: [{ c: "stokgolm", t: ["Швеция", "Shvetsiya"] }, { c: "oslo", t: ["Норвегия", "Norvegiya"] }, { c: "xelsinki", t: ["Финляндия", "Finlyandiya"] }] }
+      { view: [-12, 34, 32, 66], year: ["XX в.", "XX asr"], text: ["Стокгольм, Осло, Копенгаген, Хельсинки — «государства всеобщего благосостояния».", "Stokgolm, Oslo, Kopengagen, Xelsinki — «umumiy farovonlik davlatlari»."], marks: [{ c: "stokgolm", t: ["Швеция", "Shvetsiya"] }, { c: "oslo", t: ["Норвегия", "Norvegiya"] }, { c: "xelsinki", t: ["Финляндия", "Finlyandiya"] }] }
     ]}
   ],
   recap: [
@@ -87,10 +87,10 @@ COURSES["10-jahon"].topics.push(
   sub: ["Бархатные революции 1989 года", "1989-yilgi baxmal inqiloblar"],
   slides: [
     { type: "timeline", title: ["«Осень народов» 1989", "1989-yil «Xalqlar kuzi»"], events: [
-      { y: "июнь 1989", t: ["Польша: свободные выборы — победа «Солидарности»", "Polsha: erkin saylovlar — «Birdamlik» g'alabasi"] },
-      { y: "окт. 1989", t: ["Венгрия провозгласила республику", "Vengriya respublika e'lon qildi"] },
-      { y: "ноя. 1989", t: ["Падение Берлинской стены; «бархатная революция» в Праге (Вацлав Гавел)", "Berlin devorining qulashi; Pragada «baxmal inqilob» (Vatslav Gavel)"] },
-      { y: "дек. 1989", t: ["Румыния: свержение Чаушеску", "Ruminiya: Chaushesku ag'darildi"] },
+      { y: ["июнь 1989", "1989-yil iyun"], t: ["Польша: свободные выборы — победа «Солидарности»", "Polsha: erkin saylovlar — «Birdamlik» g'alabasi"] },
+      { y: ["окт. 1989", "1989-yil oktabr"], t: ["Венгрия провозгласила республику", "Vengriya respublika e'lon qildi"] },
+      { y: ["ноя. 1989", "1989-yil noyabr"], t: ["Падение Берлинской стены; «бархатная революция» в Праге (Вацлав Гавел)", "Berlin devorining qulashi; Pragada «baxmal inqilob» (Vatslav Gavel)"] },
+      { y: ["дек. 1989", "1989-yil dekabr"], t: ["Румыния: свержение Чаушеску", "Ruminiya: Chaushesku ag'darildi"] },
       { y: "1991–1999", t: ["Распад Югославии и войны на Балканах", "Yugoslaviyaning parchalanishi va Bolqondagi urushlar"] }
     ]},
     { type: "map", title: ["Карта перемен", "O'zgarishlar xaritasi"], steps: [
@@ -328,7 +328,7 @@ COURSES["10-jahon"].topics.push(
       { y: "1.01.1959", t: ["Кубинская революция — Фидель Кастро", "Kuba inqilobi — Fidel Kastro"] },
       { y: "1970", t: ["Чили: президент-социалист Альенде", "Chili: sotsialist prezident Alyende"] },
       { y: "1973", t: ["Переворот Пиночета", "Pinochet to'ntarishi"] },
-      { y: "1980-е", t: ["Возврат к демократии в Аргентине, Бразилии, Чили", "Argentina, Braziliya, Chilida demokratiyaga qaytish"] }
+      { y: ["1980-е", "1980-yillar"], t: ["Возврат к демократии в Аргентине, Бразилии, Чили", "Argentina, Braziliya, Chilida demokratiyaga qaytish"] }
     ]},
     { type: "map", title: ["Латинская Америка", "Lotin Amerikasi"], steps: [
       { view: [-110, -56, -30, 30], year: "1959", text: ["Куба — первая социалистическая страна Америки.", "Kuba — Amerikaning birinchi sotsialistik davlati."], marks: [{ c: "gavana", t: ["Гавана", "Gavana"] }] },

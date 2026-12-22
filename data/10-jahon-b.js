@@ -269,7 +269,7 @@ COURSES["10-jahon"].topics.push(
     ]},
     { type: "map", title: ["Карибский кризис", "Karib inqirozi"], steps: [
       { view: [-100, 15, -65, 45], year: "1962", text: ["СССР разместил ракеты на Кубе — в 150 км от США.", "SSSR Kubaga raketalar joylashtirdi — AQShdan 150 km uzoqlikda."], marks: [{ c: "gavana", t: ["Ракеты на Кубе", "Kubadagi raketalar"] }, { c: "vashington", t: ["Вашингтон", "Vashington"] }] },
-      { view: [-100, 15, -65, 45], year: "13 дней", text: ["Блокада Кубы; Кеннеди и Хрущёв договорились — ракеты убраны.", "Kuba blokadasi; Kennedi va Xrushchyov kelishdi — raketalar olib ketildi."] }
+      { view: [-100, 15, -65, 45], year: ["13 дней", "13 kun"], text: ["Блокада Кубы; Кеннеди и Хрущёв договорились — ракеты убраны.", "Kuba blokadasi; Kennedi va Xrushchyov kelishdi — raketalar olib ketildi."] }
     ]}
   ],
   recap: [

@@ -58,7 +58,7 @@ COURSES["8-jahon"].topics.push(
       { y: "1256–1353", t: ["Государство Хулагуидов (Ильханов); 1258 — взятие Багдада", "Huloguylar (Elxonlar) davlati; 1258 — Bag'dodning olinishi"] },
       { y: "1295–1304", t: ["Газан-хан принял ислам, провёл налоговую реформу; визирь Рашид ад-Дин", "G'ozonxon islomni qabul qildi, soliq islohoti; vazir Rashididdin"] },
       { y: "1380–1405", t: ["Иран в державе Амира Темура", "Eron Amir Temur saltanatida"] },
-      { y: "XV в.", t: ["Кара-Коюнлу и Ак-Коюнлу (Узун Хасан)", "Qoraqo'yunlu va Oqqo'yunlu (Uzun Hasan)"] },
+      { y: ["XV в.", "XV asr"], t: ["Кара-Коюнлу и Ак-Коюнлу (Узун Хасан)", "Qoraqo'yunlu va Oqqo'yunlu (Uzun Hasan)"] },
       { y: "1501", t: ["Исмаил I Сефевид взял Тебриз — шиизм стал государственной религией", "Ismoil I Safaviy Tabrizni oldi — shialik davlat dini bo'ldi"] },
       { y: "1514", t: ["Чалдыранская битва: османы разбили Сефевидов", "Chaldiron jangi: usmonlilar Safaviylarni yengdi"] }
     ]},

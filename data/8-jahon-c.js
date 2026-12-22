@@ -18,7 +18,7 @@ COURSES["8-jahon"].topics.push(
     { type: "timeline", title: ["«Чёрная смерть»", "«Qora o'lim»"], events: [
       { y: "1347", t: ["Чума пришла из Каффы в Крыму на генуэзских кораблях", "Vabo Qrimdagi Kaffadan genuyaliklar kemalarida keldi"] },
       { y: "1348–1350", t: ["Эпидемия охватила всю Европу", "Epidemiya butun Yevropani qamrab oldi"] },
-      { y: "Итог", t: ["Погибла треть населения Европы — около 25 млн человек", "Yevropa aholisining uchdan biri — 25 mln ga yaqin odam halok bo'ldi"] }
+      { y: ["Итог", "Natija"], t: ["Погибла треть населения Европы — около 25 млн человек", "Yevropa aholisining uchdan biri — 25 mln ga yaqin odam halok bo'ldi"] }
     ]}
   ],
   recap: [
@@ -122,7 +122,7 @@ COURSES["8-jahon"].topics.push(
   slides: [
     { type: "timeline", title: ["Первые университеты", "Birinchi universitetlar"], events: [
       { y: "1088", t: ["Болонья — право", "Boloniya — huquq"] },
-      { y: "ок. 1150", t: ["Париж (Сорбонна) — богословие", "Parij (Sorbonna) — ilohiyot"] },
+      { y: ["ок. 1150", "1150-yil atrofida"], t: ["Париж (Сорбонна) — богословие", "Parij (Sorbonna) — ilohiyot"] },
       { y: "1167", t: ["Оксфорд", "Oksford"] },
       { y: "1209", t: ["Кембридж", "Kembrij"] },
       { y: "1348", t: ["Прага — первый в Центральной Европе", "Praga — Markaziy Yevropada birinchi"] }

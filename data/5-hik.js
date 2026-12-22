@@ -23,7 +23,7 @@ COURSES["5-hik"].topics.push(
     ]},
     { type: "timeline", title: ["День независимости", "Mustaqillik kuni"], events: [
       { y: "31.08.1991", t: ["Провозглашена государственная независимость", "Davlat mustaqilligi e'lon qilindi"] },
-      { y: "1 сентября", t: ["Великий праздник — День независимости", "Buyuk bayram — Mustaqillik kuni"] },
+      { y: ["1 сентября", "1-sentabr"], t: ["Великий праздник — День независимости", "Buyuk bayram — Mustaqillik kuni"] },
       { y: "8.09.2016", t: ["Начало исторического этапа Нового Узбекистана", "Yangi O'zbekiston tarixiy bosqichining boshlanishi"] }
     ]}
   ],
@@ -606,7 +606,7 @@ COURSES["5-hik"].topics.push(
   slides: [
     { type: "timeline", title: ["История Конституции", "Konstitutsiya tarixi"], events: [
       { y: "8.12.1992", t: ["Принята первая Конституция независимого Узбекистана", "Mustaqil O'zbekistonning birinchi Konstitutsiyasi qabul qilindi"] },
-      { y: "8 декабря", t: ["День Конституции — государственный праздник", "Konstitutsiya kuni — davlat bayrami"] },
+      { y: ["8 декабря", "8-dekabr"], t: ["День Конституции — государственный праздник", "Konstitutsiya kuni — davlat bayrami"] },
       { y: "30.04.2023", t: ["Всенародный референдум принял новую редакцию", "Umumxalq referendumi yangi tahrirni qabul qildi"] }
     ]},
     { type: "relic", kind: "kitob", name: ["Конституция", "Konstitutsiya"], what: ["Основной закон", "Asosiy qonun"], facts: [

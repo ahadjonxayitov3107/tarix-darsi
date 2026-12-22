@@ -59,7 +59,7 @@ COURSES["9-jahon"].topics.push(
       ["Производительность выросла в разы.", "Mehnat unumdorligi bir necha baravar oshdi."]
     ]},
     { type: "timeline", title: ["Новые явления", "Yangi hodisalar"], events: [
-      { y: "XVI в.", t: ["Огораживание в Англии: «овцы съели людей» (Томас Мор)", "Angliyada o'rab olish: «qo'ylar odamlarni yedi» (Tomas Mor)"] },
+      { y: ["XVI в.", "XVI asr"], t: ["Огораживание в Англии: «овцы съели людей» (Томас Мор)", "Angliyada o'rab olish: «qo'ylar odamlarni yedi» (Tomas Mor)"] },
       { y: "1602", t: ["Голландская Ост-Индская компания — первая акционерная", "Gollandiya Ost-Indiya kompaniyasi — birinchi aksiyadorlik"] },
       { y: "1609", t: ["Амстердамский банк и биржа", "Amsterdam banki va birjasi"] },
       { y: "1694", t: ["Банк Англии", "Angliya banki"] }

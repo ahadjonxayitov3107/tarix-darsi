@@ -86,7 +86,7 @@ window.HMap = (() => {
   /* davlatlar ranglari (raqamlar data/hb/*.json va hb-map.js da) */
   const PAL = ["#f4776a", "#63cf73", "#ffd84d", "#5fa8f5", "#b089ec", "#ffab55", "#35c9b4", "#f78fc0", "#bfe05a", "#cd9769", "#7cd9f2", "#e36a88", "#8b95ee", "#b9ba58", "#efc59a", "#9fe0b2"];
   const SNAP = {};
-  const snapLoad = k => SNAP[k] || (SNAP[k] = fetch(`data/hb/${k}.json?v=1`).then(r => r.ok ? r.json() : []).catch(() => []));
+  const snapLoad = k => SNAP[k] || (SNAP[k] = fetch(`data/hb/${k}.json?v=2`).then(r => r.ok ? r.json() : []).catch(() => []));
   let hbDone = false;
   function attach() {
     if (hbDone || !window.HBMAP || !window.COURSES) return; hbDone = true;
@@ -114,7 +114,8 @@ window.HMap = (() => {
         polys.forEach(p => p.forEach(ring => {
           let mn = 999, mx = -999;
           ring.forEach(([lo]) => { mn = Math.min(mn, lo); mx = Math.max(mx, lo); });
-          if (mn > 175 || (mx - mn) > 200) return;
+          if (mn > 175) return;
+          if (mx - mn > 200) { if (ring.some(q => q[1] < -60)) return; ring = ring.map(q => [q[0] < -100 ? q[0] + 360 : q[0], q[1]]); }
           let last = null, s = "";
           ring.forEach(([lo, la]) => {
             const q = P(lo, la);
