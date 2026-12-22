@@ -169,8 +169,8 @@ img.zoom.fit{object-fit:contain!important;background:#fff;padding:4px}
 .cap p{margin:6px 0 0;font-size:clamp(16px,1.4vw,21px);line-height:1.38}
 .cap small{color:var(--mut);font-size:13px}
 .cap .play{margin-top:8px;min-height:40px}
-.m-land{fill:#f3ead7;stroke:#f3ead7;stroke-width:.6;stroke-linejoin:round}
-.m-isl{fill:#f3ead7;stroke:#7fb6da;stroke-width:1;vector-effect:non-scaling-stroke}
+.m-land{fill:#dcebc3;stroke:#dcebc3;stroke-width:.6;stroke-linejoin:round}
+.m-isl{fill:#dcebc3;stroke:#7fb6da;stroke-width:1;vector-effect:non-scaling-stroke}
 .m-sea{fill:#bfe4f8;stroke:#7fb6da;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .m-lake{fill:#bfe4f8;stroke:#5a9fd0;stroke-width:1;vector-effect:non-scaling-stroke}
 .m-riv{fill:none;stroke:#3f8fd6;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
