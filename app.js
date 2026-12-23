@@ -28,7 +28,7 @@
     srcs: ["Источники изображений и карт", "Rasm va xaritalar manbalari"],
     mapSrc: ["Границы государств на картах: проект historical-basemaps (github.com/aourednik/historical-basemaps, лицензия GPL-3.0), упрощены и дополнены по учебникам. Изображения: Wikimedia Commons.", "Xaritalardagi davlat chegaralari: historical-basemaps loyihasi (github.com/aourednik/historical-basemaps, GPL-3.0 litsenziyasi), soddalashtirilgan va darsliklar bo'yicha to'ldirilgan. Rasmlar: Wikimedia Commons."],
     choose: ["Выберите класс", "Sinfni tanlang"],
-    gNote: ["Готовы: 5 класс — Рассказы из истории; 6 класс — История Древнего мира; 7, 8 и 9 классы — История Узбекистана и Всемирная история; 10 и 11 классы — Всемирная история. Другие курсы добавятся по учебникам.", "Tayyor: 5-sinf — Tarixdan hikoyalar; 6-sinf — Qadimgi dunyo tarixi; 7-, 8- va 9-sinf — O'zbekiston tarixi va Jahon tarixi; 10- va 11-sinf — Jahon tarixi. Boshqa kurslar darsliklar asosida qo'shiladi."],
+    gNote: ["5–11 классы готовы полностью: 12 учебников, 342 урока. Рассказы из истории (5), История Древнего мира (6), История Узбекистана и Всемирная история (7–11).", "5–11-sinflar to'liq tayyor: 12 ta darslik, 342 ta dars. Tarixdan hikoyalar (5), Qadimgi dunyo tarixi (6), O'zbekiston tarixi va Jahon tarixi (7–11)."],
     waiting: ["Учебник ожидается", "Darslik kutilmoqda"],
     notReady: ["Уроки по этому предмету будут добавлены по учебнику.", "Bu fan bo'yicha darslar darslik asosida qo'shiladi."],
     back: ["← Классы", "← Sinflar"],
@@ -414,9 +414,11 @@
   }
 
   /* ---------- 3. O'yinlar ---------- */
-  const ICO = { cards: "🃏", duel: "⚡", match: "🔗", order: "🪜" };
+  const ICO = { cards: "🃏", duel: "⚡", match: "🔗", order: "🔼" };
   const tlEvents = tp => { const s = tp.slides.find(x => x.type === "timeline"); return s ? s.events : []; };
-  const matchPairs = tp => tp.match || (tlEvents(tp).length >= 3 ? tlEvents(tp).slice(0, 6).map(e => [e.y, e.t]) : (tp.cards || []).slice(0, 5).map(c => [c.f, c.b]));
+  // bir xil yilli voqealar juftlashda chalkashtirmasin: har yildan bittasi
+  const uniqEv = tp => { const seen = new Set(); return tlEvents(tp).filter(e => { const k = String(tr(e.y)); return !seen.has(k) && seen.add(k); }); };
+  const matchPairs = tp => tp.match || (uniqEv(tp).length >= 3 ? uniqEv(tp).slice(0, 6).map(e => [e.y, e.t]) : (tp.cards || []).slice(0, 5).map(c => [c.f, c.b]));
   const orderList = tp => tp.order || tlEvents(tp).map(e => e.t);
   function gamesFor(tp) {
     return GAMES.filter(g => g.id === "cards" ? (tp.cards || []).length : g.id === "duel" ? (tp.quiz || []).length : g.id === "match" ? matchPairs(tp).length >= 3 : orderList(tp).length >= 3);

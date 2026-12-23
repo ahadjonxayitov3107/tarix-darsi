@@ -15,6 +15,8 @@ window.COURSES = {
   "7-jahon": { grade: 7, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] },
   "8-jahon": { grade: 8, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] },
   "9-jahon": { grade: 9, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] },
+  "10-uzb": { grade: 10, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
+  "11-uzb": { grade: 11, subject: ["История Узбекистана", "O'zbekiston tarixi"], classSize: 25, topics: [] },
   "10-jahon": { grade: 10, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] },
   "11-jahon": { grade: 11, subject: ["Всемирная история", "Jahon tarixi"], classSize: 25, topics: [] },
   "5-hik": { grade: 5, subject: ["Рассказы из истории", "Tarixdan hikoyalar"], classSize: 25, topics: [] }

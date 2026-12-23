@@ -203,5 +203,6 @@ window.HBattle = (() => {
     }
     return { go, destroy() { timers.forEach(clearTimeout); } };
   }
+  attach();
   return { create, FIG, COL };
 })();
